@@ -1,0 +1,14 @@
+# Minimum versions (not pinned) so pip picks the newest wheels available for
+# your Python. IMPORTANT: use Python 3.10-3.12. Python 3.13/3.14 are too new —
+# some packages (e.g. greenlet, needed by playwright) have no prebuilt wheels
+# yet and would try to compile from source (needs Visual C++ Build Tools).
+playwright>=1.44.0
+pdfplumber>=0.11.0
+python-docx>=1.1.2
+pyyaml>=6.0.1
+rich>=13.7.1
+rapidfuzz>=3.9.3
+# OCR fallback for image-based / outlined-text resume PDFs.
+# Also requires the system binaries: tesseract-ocr and poppler (pdftoppm).
+pdf2image>=1.17.0
+pytesseract>=0.3.10

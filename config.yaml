@@ -1,0 +1,74 @@
+# ============================================================
+#  Job Auto-Apply Bot — Configuration
+# ============================================================
+# Edit this file to control how the bot behaves.
+# NOTHING here is uploaded anywhere; it stays on your machine.
+
+resume:
+  # Path to your resume file (PDF or DOCX). Put it next to this config
+  # or give a full path.
+  path: "resume.docx"
+
+search:
+  # Job titles / roles you want to search for. The bot searches each one.
+  titles:
+    - "Linux System Administrator"
+    - "Linux Administrator"
+    - "System Administrator"
+    - "IT Support Engineer"
+    - "Desktop Support Engineer"
+  # Location to search in. "Remote" also works.
+  location: "India"
+  # Only consider jobs posted within this many hours (24 = "today").
+  posted_within_hours: 24
+  # Max jobs to pull per platform per run.
+  max_results_per_platform: 25
+
+matching:
+  # A job must score at least this (0-100) to be considered a match.
+  min_score: 45
+  # Give extra weight to jobs whose title closely matches yours.
+  title_weight: 0.5
+  keyword_weight: 0.5
+
+apply:
+  # How the bot handles the actual application:
+  #   "off"     -> only discover & rank jobs, never apply (safest)
+  #   "review"  -> open each matched job, fill what it can, and PAUSE
+  #                for you to confirm/submit manually
+  #   "auto"    -> attempt to submit automatically (RISKY: may trigger
+  #                CAPTCHAs / account restrictions — use at your own risk)
+  mode: "review"
+  # Platforms to apply on.
+  platforms:
+    linkedin: true
+    naukri: true
+  # LinkedIn: only apply to "Easy Apply" jobs (the only ones automatable).
+  linkedin_easy_apply_only: true
+  # Daily safety cap — never submit more than this many in one run.
+  max_applications_per_run: 15
+
+profile:
+  # Answers used to auto-fill common application questions.
+  full_name: "Shahban Ansari"
+  email: "Shahvanansari1@gmail.com"
+  phone: "+91 88404 24155"
+  current_location: "Patna, India"
+  years_experience: 4
+  notice_period_days: 30
+  current_ctc: ""          # optional, e.g. "12 LPA"
+  expected_ctc: ""         # optional
+  # Default answer for unknown yes/no screening questions.
+  default_yes_no: "Yes"
+
+browser:
+  # Which browser to drive:
+  #   "msedge"  -> Microsoft Edge already installed on your PC (no download)
+  #   "chrome"  -> Google Chrome already installed on your PC
+  #   ""        -> Playwright's bundled Chromium (needs `playwright install chromium`)
+  channel: "msedge"
+  # Run with a visible browser window (recommended so you can watch /
+  # solve CAPTCHAs). Set to true to hide it.
+  headless: false
+  # Reuse a saved login session so you don't log in every run.
+  user_data_dir: ".browser_session"
