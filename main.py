@@ -86,21 +86,59 @@ def do_login(cfg):
 def discover(cfg, resume, page) -> list[dict]:
     s = cfg["search"]
     all_jobs = []
+
+    # Support BOTH the old single "location" and the new "locations" list.
+    # If "locations" exists, use it; otherwise fall back to "location".
+    locations = s.get("locations")
+    if not locations:
+        single = s.get("location", "India")
+        locations = [single]
+
+    # Naukri is an India-only job board, so only search it for these.
+    naukri_ok = ("india", "remote", "gulf")
+
+    # Which sources are enabled (default all on if the section is missing).
+    portals = s.get("portals", {})
+    def on(name):
+        return portals.get(name, True)
+
+    hours = s["posted_within_hours"]
+    cap = s["max_results_per_platform"]
+
+    # --- Browser-based portals: searched per location ---
+    for location in locations:
+        for title in s["titles"]:
+            if on("linkedin"):
+                console.print(f"[cyan]Searching LinkedIn for[/] '{title}' in '{location}'...")
+                try:
+                    all_jobs += scrapers.search_linkedin(page, title, location, hours, cap)
+                except Exception as e:
+                    console.print(f"[red]LinkedIn error:[/] {e}")
+
+            # Only run Naukri where it actually has listings (India / Remote / Gulf).
+            if on("naukri") and any(k in location.lower() for k in naukri_ok):
+                console.print(f"[cyan]Searching Naukri for[/] '{title}' in '{location}'...")
+                try:
+                    all_jobs += scrapers.search_naukri(page, title, location, hours, cap)
+                except Exception as e:
+                    console.print(f"[red]Naukri error:[/] {e}")
+
+    # --- API-based remote portals: global, so searched ONCE per title (not per
+    #     location) to avoid duplicate calls. No browser/login needed. ---
     for title in s["titles"]:
-        console.print(f"[cyan]Searching LinkedIn for[/] '{title}'...")
-        try:
-            all_jobs += scrapers.search_linkedin(
-                page, title, s["location"],
-                s["posted_within_hours"], s["max_results_per_platform"])
-        except Exception as e:
-            console.print(f"[red]LinkedIn error:[/] {e}")
-        console.print(f"[cyan]Searching Naukri for[/] '{title}'...")
-        try:
-            all_jobs += scrapers.search_naukri(
-                page, title, s["location"],
-                s["posted_within_hours"], s["max_results_per_platform"])
-        except Exception as e:
-            console.print(f"[red]Naukri error:[/] {e}")
+        if on("remotive"):
+            console.print(f"[cyan]Searching Remotive (remote) for[/] '{title}'...")
+            try:
+                all_jobs += scrapers.search_remotive(page, title, "Remote", hours, cap)
+            except Exception as e:
+                console.print(f"[red]Remotive error:[/] {e}")
+        if on("remoteok"):
+            console.print(f"[cyan]Searching RemoteOK (remote) for[/] '{title}'...")
+            try:
+                all_jobs += scrapers.search_remoteok(page, title, "Remote", hours, cap)
+            except Exception as e:
+                console.print(f"[red]RemoteOK error:[/] {e}")
+
     # de-dup by url
     seen, unique = set(), []
     for j in all_jobs:
@@ -205,8 +243,10 @@ def main():
                               f"{j['title']} @ {j.get('company','')}")
                 if j["platform"] == "linkedin":
                     j["status"] = applier.apply_linkedin(page, j, cfg["profile"], mode)
-                else:
+                elif j["platform"] == "naukri":
                     j["status"] = applier.apply_naukri(page, j, cfg["profile"], mode)
+                else:  # remotive, remoteok — external company sites
+                    j["status"] = applier.apply_external(page, j, cfg["profile"], mode)
                 console.print(f"  -> {j['status']}")
                 if j["status"].startswith(("applied", "review")):
                     applied += 1

@@ -11,18 +11,40 @@ resume:
 
 search:
   # Job titles / roles you want to search for. The bot searches each one.
+  # NOTE: trimmed to 3 for speed. To search wider, uncomment the extra lines
+  # below (each extra title/location makes the run longer).
   titles:
     - "Linux System Administrator"
-    - "Linux Administrator"
     - "System Administrator"
     - "IT Support Engineer"
-    - "Desktop Support Engineer"
-  # Location to search in. "Remote" also works.
-  location: "India"
+    # - "Linux Administrator"
+    # - "Desktop Support Engineer"
+  # Locations to search in (one per line). LinkedIn searches all of them.
+  # Naukri only runs for India / Remote / Gulf (it's an India-only site).
+  # NOTE: trimmed to 3 for speed. Uncomment more when you want wider coverage.
+  locations:
+    - "India"
+    - "Remote"
+    - "Saudi Arabia"
+    # - "United Kingdom"
+    # - "Germany"
+    # - "Poland"
+    # - "Switzerland"
+    # - "UAE"
+    # - "Gulf"
+  # Which job sources to search. Turn any on/off.
+  #   linkedin / naukri -> use your logged-in browser (Edge)
+  #   remotive / remoteok -> free public APIs, remote jobs, no login needed
+  portals:
+    linkedin: true
+    naukri: true
+    remotive: true
+    remoteok: true
   # Only consider jobs posted within this many hours (24 = "today").
   posted_within_hours: 24
-  # Max jobs to pull per platform per run.
-  max_results_per_platform: 25
+  # Max jobs to pull per platform per run. Lower = faster (fewer job pages to
+  # open). 10 is a good speed/coverage balance; raise to 25 for more results.
+  max_results_per_platform: 10
 
 matching:
   # A job must score at least this (0-100) to be considered a match.
@@ -39,12 +61,15 @@ apply:
   #   "auto"    -> attempt to submit automatically (RISKY: may trigger
   #                CAPTCHAs / account restrictions — use at your own risk)
   mode: "review"
-  # Platforms to apply on.
+  # Platforms to apply on. remotive/remoteok always redirect to the company's
+  # own site, so they are review-only (the bot opens them, you apply).
   platforms:
     linkedin: true
     naukri: true
+    remotive: true
+    remoteok: true
   # LinkedIn: only apply to "Easy Apply" jobs (the only ones automatable).
-  linkedin_easy_apply_only: true
+  linkedin_easy_apply_only: false
   # Daily safety cap — never submit more than this many in one run.
   max_applications_per_run: 15
 
@@ -55,9 +80,9 @@ profile:
   phone: "+91 88404 24155"
   current_location: "Patna, India"
   years_experience: 4
-  notice_period_days: 30
-  current_ctc: ""          # optional, e.g. "12 LPA"
-  expected_ctc: ""         # optional
+  notice_period_days: 60
+  current_ctc: "6 LPA"          # optional, e.g. "12 LPA"
+  expected_ctc: "10 LPA"         # optional
   # Default answer for unknown yes/no screening questions.
   default_yes_no: "Yes"
 

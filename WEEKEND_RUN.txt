@@ -1,0 +1,81 @@
+========================================================
+  WEEKEND (WIDE) RUN — how to switch, and back again
+========================================================
+
+Your everyday setup is trimmed for SPEED (3 titles, 3 locations, 10 results).
+For a weekend run you can widen coverage to ALL titles, ALL countries, and
+more results per search. It will take much longer, but catches more jobs.
+
+Everything below is edited in ONE file:  config.yaml
+Open it with Notepad. Lines that start with "#" are OFF (commented out);
+removing the "#" turns them ON.
+
+
+--------------------------------------------------------
+  TO TURN ON THE WIDE WEEKEND RUN
+--------------------------------------------------------
+  >>> FILE TO EDIT:  config.yaml  <<<
+  (it is in the same folder as this note: "Job apply")
+
+1) TITLES  (in config.yaml, near the top, under "titles:")
+   Remove the "# " in front of these two lines so they become active:
+       - "Linux Administrator"
+       - "Desktop Support Engineer"
+
+2) LOCATIONS  (in config.yaml, under "locations:")
+   Remove the "# " in front of the countries you want. To search everywhere:
+       - "United Kingdom"
+       - "Germany"
+       - "Poland"
+       - "Switzerland"
+       - "UAE"
+       - "Gulf"
+   (India, Remote and Saudi Arabia are already ON.)
+
+3) MAX RESULTS  (in config.yaml, find the line "max_results_per_platform:")
+   Change the number from 10 to 25 for more jobs per search:
+       max_results_per_platform: 25
+
+Save the file. Then run as usual:
+       python main.py --dry-run      (find + rank only)
+       python main.py                (review mode)
+
+
+--------------------------------------------------------
+  TO GO BACK TO THE FAST EVERYDAY RUN
+--------------------------------------------------------
+  >>> FILE TO EDIT:  config.yaml  <<<
+
+1) TITLES: put "# " back in front of:
+       # - "Linux Administrator"
+       # - "Desktop Support Engineer"
+   (keep only the first 3 active)
+
+2) LOCATIONS: put "# " back in front of every country EXCEPT
+   India, Remote, and Saudi Arabia.
+
+3) MAX RESULTS: change 25 back to 10:
+       max_results_per_platform: 10
+
+Save. Done.
+
+
+--------------------------------------------------------
+  RULES SO YOU DON'T BREAK THE FILE
+--------------------------------------------------------
+- Keep the exact spacing. Each list line is:  4 spaces, then  - "Name"
+- Use spaces, NEVER tabs (YAML breaks with tabs).
+- Always keep the quotes around names, e.g.  "Germany"
+- If a run errors right after editing, you probably changed the indentation.
+  Re-check that every "- " line lines up with the ones above it.
+
+
+--------------------------------------------------------
+  REMINDER: WHY WIDE = SLOW
+--------------------------------------------------------
+LinkedIn searches = (number of titles) x (number of locations).
+   Fast run:  3 x 3  =  9 searches
+   Wide run:  5 x 9  = 45 searches
+Plus a higher result count means more job pages to open. Expect a wide
+weekend run to take 20-40 minutes. Naukri only runs for India / Remote /
+Gulf; the other countries are LinkedIn-only.

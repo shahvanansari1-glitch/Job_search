@@ -61,7 +61,7 @@ uploaded anywhere.
 | File | What it does |
 |------|-------------|
 | **resume_parser.py** | Opens your resume (PDF/DOCX/TXT), pulls out your job titles, skills, years of experience, and keywords. Has an OCR fallback for image-based PDFs. |
-| **scrapers.py** | Drives the browser to search LinkedIn and Naukri for jobs posted in the last 24 hours, and collects the results. |
+| **scrapers.py** | Finds jobs from four sources: **LinkedIn** and **Naukri** (via the browser), and **Remotive** and **RemoteOK** (via their free public JSON APIs — remote jobs, no login/browser needed). |
 | **matcher.py** | Scores every job against your resume (title match + keyword overlap) on a 0–100 scale and sorts them best-first. |
 | **applier.py** | Handles the application step. In "review" mode it fills what it can and waits for you to click Submit; in "auto" mode it tries to submit itself. Pauses for CAPTCHAs. |
 
@@ -102,6 +102,12 @@ You can open this in Excel and sort by score, even after closing the terminal.
 
 | Mode | What it does | Risk |
 |------|-------------|------|
+**Job sources** (toggle each on/off in `config.yaml` → `search.portals`):
+LinkedIn and Naukri use your browser login; **Remotive** and **RemoteOK** are
+free remote-job APIs that need no login and always run. Remotive/RemoteOK
+jobs redirect to the company's own site, so they're always review-only (the
+bot opens them, you apply).
+
 | `off` | Only finds and ranks jobs, saves the CSV. Never opens an application. | None — safest |
 | `review` | Opens each matched job, fills what it can, then **pauses for you to review and click Submit**. | Low — you control every submit |
 | `auto` | Tries to submit applications automatically with no review. | Higher — can trigger CAPTCHAs / account limits |

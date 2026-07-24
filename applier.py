@@ -151,3 +151,27 @@ def apply_naukri(page, job: dict, profile: dict, mode: str) -> str:
         return "applied (assumed)"
     except Exception as e:
         return f"failed ({e})"
+
+
+# ----------------------------------------------------------------------------
+# External / API-sourced remote jobs (Remotive, RemoteOK)
+# ----------------------------------------------------------------------------
+def apply_external(page, job: dict, profile: dict, mode: str) -> str:
+    """Remotive/RemoteOK listings always redirect to the company's own site,
+    which can't be auto-filled generically. So these are review-only: we open
+    the posting and let you apply. In 'auto' mode we can't submit, so we still
+    just open it and note that it needs manual completion."""
+    try:
+        page.goto(job["url"], wait_until="domcontentloaded")
+        _human_pause(1.5, 3)
+        if _looks_like_captcha(page):
+            _wait_for_human(page, "Security check on the job site.")
+        if mode == "review":
+            _wait_for_human(page,
+                            f"Review & apply on company site: "
+                            f"{job['title']} @ {job.get('company','')}")
+            return "review (you applied on site)"
+        # auto mode can't fill unknown external forms
+        return "skipped (external site — apply manually via URL)"
+    except Exception as e:
+        return f"failed ({e})"
