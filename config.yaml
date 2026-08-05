@@ -1,0 +1,104 @@
+# ============================================================
+#  Job Auto-Apply Bot — Configuration
+# ============================================================
+# Edit this file to control how the bot behaves.
+# NOTHING here is uploaded anywhere; it stays on your machine.
+
+resume:
+  # Path to your resume file (PDF or DOCX). Put it next to this config
+  # or give a full path.
+  path: "Shahban_Ansari_Resume_Updated.pdf"
+
+search:
+  # Job titles / roles you want to search for. The bot searches each one.
+  # NOTE: trimmed to 3 for speed. To search wider, uncomment the extra lines
+  # below (each extra title/location makes the run longer).
+  titles:
+    - "Linux System Administrator"
+    - "System Administrator"
+    #- "IT Support Engineer"
+    - "Linux Administrator"
+    # - "Desktop Support Engineer"
+  # Locations to search in (one per line). LinkedIn searches all of them.
+  # Naukri only runs for India / Remote / Gulf (it's an India-only site).
+  # NOTE: trimmed to 3 for speed. Uncomment more when you want wider coverage.
+  locations:
+    - "India"
+    - "Remote"
+    - "Saudi Arabia"
+    # - "United Kingdom"
+    - "Germany"
+    # - "Poland"
+    # - "Switzerland"
+    - "UAE"
+    # - "Gulf"
+  # Which job sources to search. Turn any on/off.
+  #   linkedin / naukri -> use your logged-in browser (Edge)
+  #   remotive / remoteok -> free public APIs, remote jobs, no login needed
+  portals:
+    linkedin: true
+    naukri: true
+    remotive: true
+    remoteok: true
+  # Only consider jobs posted within this many hours (24 = "today").
+  posted_within_hours: 24
+  # Max jobs to pull per platform per run. Lower = faster (fewer job pages to
+  # open). 10 is a good speed/coverage balance; raise to 25 for more results.
+  max_results_per_platform: 10
+  # SPEED: LinkedIn/Naukri no longer open every job page during search (that
+  # was the slow part). Instead, after ranking by title, only the top N matches
+  # have their full description fetched for a more accurate final score.
+  # Lower = faster. 15 is a good balance.
+  enrich_top_n: 15
+
+matching:
+  # A job must score at least this (0-100) to be considered a match.
+  min_score: 45
+  # Give extra weight to jobs whose title closely matches yours.
+  title_weight: 0.5
+  keyword_weight: 0.5
+
+apply:
+  # How the bot handles the actual application:
+  #   "off"     -> only discover & rank jobs, never apply (safest)
+  #   "review"  -> open each matched job, fill what it can, and PAUSE
+  #                for you to confirm/submit manually
+  #   "auto"    -> attempt to submit automatically (RISKY: may trigger
+  #                CAPTCHAs / account restrictions — use at your own risk)
+  mode: "review"
+  # Platforms to apply on. remotive/remoteok always redirect to the company's
+  # own site, so they are review-only (the bot opens them, you apply).
+  platforms:
+    linkedin: true
+    naukri: true
+    remotive: true
+    remoteok: true
+  # LinkedIn: only apply to "Easy Apply" jobs (the only ones automatable).
+  linkedin_easy_apply_only: false
+  # Daily safety cap — never submit more than this many in one run.
+  max_applications_per_run: 15
+
+profile:
+  # Answers used to auto-fill common application questions.
+  full_name: "Shahban Ansari"
+  email: "Shahvanansari1@gmail.com"
+  phone: "+91 88404 24155"
+  current_location: "Patna, India"
+  years_experience: 4
+  notice_period_days: 60
+  current_ctc: "6 LPA"          # optional, e.g. "12 LPA"
+  expected_ctc: "10 LPA"         # optional
+  # Default answer for unknown yes/no screening questions.
+  default_yes_no: "Yes"
+
+browser:
+  # Which browser to drive:
+  #   "msedge"  -> Microsoft Edge already installed on your PC (no download)
+  #   "chrome"  -> Google Chrome already installed on your PC
+  #   ""        -> Playwright's bundled Chromium (needs `playwright install chromium`)
+  channel: "msedge"
+  # Run with a visible browser window (recommended so you can watch /
+  # solve CAPTCHAs). Set to true to hide it.
+  headless: false
+  # Reuse a saved login session so you don't log in every run.
+  user_data_dir: ".browser_session"

@@ -1,0 +1,83 @@
+SHAHBAN ANSARI
+Linux System Administrator
+Patna, India | +91 88404 24155 | Shahvanansari1@gmail.com
+
+
+PROFESSIONAL SUMMARY
+
+Linux System Administrator with 4 years of experience across Red Hat, CentOS, and Ubuntu server
+environments, including user access management, patching, monitoring, shell automation, and IT
+infrastructure support. Skilled in LDAP and Active Directory administration, networking troubleshooting
+(DNS, DHCP, VPN, SSH), and firewall support. Consistently resolved 20+ tickets per day with 95% SLA
+compliance and only 1 DSAT across 1,500+ tickets. Strong problem-solver focused on system reliability,
+uptime, and process automation.
+
+
+TECHNICAL SKILLS
+
+- Operating Systems: Linux (Red Hat / RHEL, CentOS, Ubuntu), Windows Server 2016/2019, Windows 10/11
+- Linux Administration: User & Group Management, File Permissions, Package Management (yum/apt/rpm),
+  systemd, Cron Jobs, LVM, RAID, NFS, Samba
+- Scripting & Automation: Shell Scripting (Bash), Basic Python, Ansible (basics), Git version control
+- Directory Services: LDAP, Active Directory, User Provisioning, Access Control, Group Policy
+- Networking: TCP/IP, DNS, DHCP, VPN, SSH, LAN/WAN Troubleshooting, Firewall Rule Validation
+- Web & Services: Apache, Nginx, Backup & Recovery, Log Management
+- Monitoring: System & Performance Monitoring, Log Analysis, Nagios/Zabbix (basics), Incident & Patch Management
+- Security & Firewall: SonicWall, Fortinet, Firewall Migration & Rule Validation
+- Virtualization: VMware, Virtual Machine Management
+- Server & Remote Tools: PuTTY, WinSCP, SSH, RDP, TeamViewer, AnyDesk
+- ITSM Tools: ServiceNow, Jira, Freshdesk, IBM Maximo, C-zentix
+
+
+PROFESSIONAL EXPERIENCE
+
+Senior Analyst - HCLTech, Patna | Oct 2025 - Present
+- Resolved 20+ support tickets daily with 95% SLA compliance and only 1 DSAT across 1,500+ tickets handled.
+- Administered Linux (RHEL/CentOS/Ubuntu) and Windows Server environments, managing user access,
+  permissions, and system troubleshooting.
+- Managed LDAP and Active Directory accounts, password resets, and access provisioning for enterprise users.
+- Performed Linux system and performance monitoring, log analysis, and package installation to maintain
+  server uptime.
+- Troubleshot DNS, DHCP, VPN, SSH, and network connectivity issues, reducing recurring incidents.
+- Developed Bash shell scripts to automate routine monitoring and maintenance tasks, cutting manual effort.
+- Handled incidents and service requests end-to-end using ServiceNow and Jira within defined SLAs.
+
+Desktop Support Engineer (L1) - CTDI, Vapi | Sept 2024 - Sept 2025
+- Handled 20+ daily incidents with 95% SLA adherence while supporting Linux and Windows systems.
+- Supported Linux server operations including software installation, patch updates, and user management.
+- Contributed to a SonicWall firewall migration - validated rules and performed connectivity testing across sites.
+- Monitored system performance and resolved application- and network-related issues to minimize downtime.
+- Managed tickets using Freshdesk and Jira with consistent, timely resolution.
+
+IT Support Technician - Value Point Systems Pvt. Ltd., Patna | Nov 2023 - Aug 2024
+- Provided L1/L2 technical support for Linux and Windows operating systems in a production environment.
+- Performed system deployment, imaging, hardware troubleshooting, and software configuration.
+- Assisted in server maintenance, backup verification, and access management to ensure data integrity.
+- Managed incidents using IBM Maximo and C-zentix with structured documentation.
+
+Junior Desktop Support Engineer - Software Academy, Jhansi | Jul 2022 - Sept 2023
+- Installed and configured Linux and Windows desktop environments for end users.
+- Supported user onboarding, software setup, and peripheral troubleshooting.
+- Assisted in basic network setup, firewall configuration, and remote user support.
+- Prepared troubleshooting documentation and user training guides to reduce repeat tickets.
+
+
+EDUCATION
+
+- B.Sc. - Bundelkhand University, Jhansi (2018)
+- Higher Secondary (PCM + Computer Science) - Jawahar Navodaya Vidyalaya (JNV), 2015
+
+
+CERTIFICATIONS
+
+- O Level Certification - NIELIT (2022)
+
+
+CORE COMPETENCIES
+
+- Linux Server Administration & Troubleshooting
+- Shell Scripting & Task Automation
+- LDAP & Active Directory Administration
+- High-Volume Ticket Handling & SLA Compliance
+- Incident, Patch & Access Management
+- Analytical Problem-Solving, Communication & Team Collaboration
